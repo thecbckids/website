@@ -1,0 +1,15 @@
+# Local project memory / cache — never version-controlled
+.workbuddy/
+
+# macOS noise
+.DS_Store
+
+# Unused source uploads (not referenced by index.html)
+assets/images/1.jpg
+assets/images/2.jpg
+assets/images/3.jpg
+assets/images/C1035.jpg
+assets/images/WechatIMG245.jpg
+assets/images/WechatIMG246.jpg
+assets/images/WechatIMG247.jpg
+assets/images/collection-2.png
