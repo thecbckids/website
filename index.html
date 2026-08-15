@@ -268,7 +268,14 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: url('assets/images/hero-main.png') center/cover no-repeat;
+      background-image: url('assets/images/hero-main.png');
+      background-image: image-set(
+        url('assets/images/hero-main.webp') type('image/webp'),
+        url('assets/images/hero-main.png') type('image/png')
+      );
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
       z-index: 0;
       transform: scale(1.04);
     }
@@ -1025,7 +1032,15 @@
       .size-card:not(:last-child) { border-right: none; border-bottom: 1px solid var(--line); }
 
       .hero-illustrated { min-height: 100vh; min-height: 100svh; aspect-ratio: auto; align-items: stretch; }
-      .hero-illustrated::before { background-size: cover; background-position: center top; transform: none; }
+      .hero-illustrated::before {
+        background-image: image-set(
+          url('assets/images/hero-main-mobile.webp') type('image/webp'),
+          url('assets/images/hero-main-mobile.jpg') type('image/jpeg')
+        );
+        background-size: cover;
+        background-position: center top;
+        transform: none;
+      }
       .hero-illustrated-inner { min-height: 100vh; min-height: 100svh; padding: 110px 20px 40px; justify-content: flex-end; }
       .hero-headline { margin-bottom: 18px; }
       .hero-headline h1 { font-size: clamp(26px, 7vw, 40px); margin: 10px 0 8px; }
@@ -1096,6 +1111,8 @@
       .hero-photo img { object-position: center 48%; }
     }
   </style>
+  <link rel="preload" as="image" href="assets/images/hero-main.webp" type="image/webp" media="(min-width: 901px)">
+  <link rel="preload" as="image" href="assets/images/hero-main-mobile.webp" type="image/webp" media="(max-width: 900px)">
 </head>
 <body>
 
@@ -1165,10 +1182,16 @@
   <section class="size-section">
     <div class="float-layer" aria-hidden="true">
       <div class="float-item" data-parallax="0.3" style="top:10%; right:-20px;">
-        <img src="assets/images/parallax/float-06.png" alt="" style="--fw:330px; --fo:.8; --rot:30deg">
+        <picture>
+  <source srcset="assets/images/parallax/float-06.webp" type="image/webp">
+  <img src="assets/images/parallax/float-06.png" alt="" style="--fw:330px; --fo:.8; --rot:30deg" loading="lazy" decoding="async">
+</picture>
       </div>
       <div class="float-item" data-parallax="0.34" style="bottom:5%; left:-25px;">
-        <img src="assets/images/parallax/float-03.png" alt="" style="--fw:360px; --fo:.8; --rot:22deg">
+        <picture>
+  <source srcset="assets/images/parallax/float-03.webp" type="image/webp">
+  <img src="assets/images/parallax/float-03.png" alt="" style="--fw:360px; --fo:.8; --rot:22deg" loading="lazy" decoding="async">
+</picture>
       </div>
     </div>
     <div class="size-inner" data-reveal-group>
@@ -1186,7 +1209,10 @@
         </div>
       </div>
       <div class="size-image">
-        <img src="assets/images/size-guide.png" alt="Kids shoes size guide" data-reveal="img">
+        <picture>
+  <source srcset="assets/images/size-guide.webp" type="image/webp">
+  <img src="assets/images/size-guide.png" alt="Kids shoes size guide" data-reveal="img" loading="lazy" decoding="async">
+</picture>
       </div>
     </div>
   </section>
@@ -1197,7 +1223,10 @@
 
   <!-- Photo hero -->
   <section class="hero-photo">
-    <img src="assets/images/hero-kid.png?v=4" alt="Shoes styled for the CBC Kids campaign" data-parallax="0.12" data-parallax-scale="1.15">
+    <picture>
+  <source srcset="assets/images/hero-kid.webp" type="image/webp">
+  <img src="assets/images/hero-kid.png?v=4" alt="Shoes styled for the CBC Kids campaign" data-parallax="0.12" data-parallax-scale="1.15" loading="lazy" decoding="async">
+</picture>
     <div class="hero-photo-overlay"></div>
     <div class="hero-shop-now" data-reveal="fade">
       <h3 data-i18n="hero.shopnow.h3">SHOP NOW</h3>
@@ -1224,7 +1253,10 @@
           <span data-i18n="card.custom">Custom Fit</span>
         </div>
         <div class="size-card-illustration">
-          <img src="assets/images/shop-size-1.jpg" alt="Toddler shoes">
+          <picture>
+  <source srcset="assets/images/shop-size-1.webp" type="image/webp">
+  <img src="assets/images/shop-size-1.jpg" alt="Toddler shoes" loading="lazy" decoding="async">
+</picture>
         </div>
         <div class="size-card-bottom">
           <div>
@@ -1240,7 +1272,10 @@
           <span data-i18n="card.custom">Custom Fit</span>
         </div>
         <div class="size-card-illustration">
-          <img src="assets/images/shop-size-2.jpg" alt="Little kid shoes">
+          <picture>
+  <source srcset="assets/images/shop-size-2.webp" type="image/webp">
+  <img src="assets/images/shop-size-2.jpg" alt="Little kid shoes" loading="lazy" decoding="async">
+</picture>
         </div>
         <div class="size-card-bottom">
           <div>
@@ -1256,7 +1291,10 @@
           <span data-i18n="card.custom">Custom Fit</span>
         </div>
         <div class="size-card-illustration">
-          <img src="assets/images/shop-size-3.jpg" alt="Big kid shoes">
+          <picture>
+  <source srcset="assets/images/shop-size-3.webp" type="image/webp">
+  <img src="assets/images/shop-size-3.jpg" alt="Big kid shoes" loading="lazy" decoding="async">
+</picture>
         </div>
         <div class="size-card-bottom">
           <div>
@@ -1277,15 +1315,30 @@
   <section class="collection-section" id="new">
     <div class="float-layer" aria-hidden="true">
       <div class="float-item" data-parallax="0.24" style="bottom:8%; right:-25px;">
-        <img src="assets/images/parallax/float-04.png" alt="" style="--fw:400px; --fo:.85; --rot:-18deg">
+        <picture>
+  <source srcset="assets/images/parallax/float-04.webp" type="image/webp">
+  <img src="assets/images/parallax/float-04.png" alt="" style="--fw:400px; --fo:.85; --rot:-18deg" loading="lazy" decoding="async">
+</picture>
       </div>
     </div>
     <div class="collection-inner">
       <div class="collection-grid" data-reveal-group>
-        <img src="assets/images/collection-1.jpg" alt="Pink kids sneaker" data-reveal="img">
-        <img src="assets/images/collection-2.jpg" alt="Bright kids trainer" data-reveal="img">
-        <img src="assets/images/collection-3.jpg?v=2" alt="Colorful kids shoe" data-reveal="img">
-        <img src="assets/images/collection-4.jpg" alt="Stylish kids footwear" data-reveal="img">
+        <picture>
+  <source srcset="assets/images/collection-1.webp" type="image/webp">
+  <img src="assets/images/collection-1.jpg" alt="Pink kids sneaker" data-reveal="img" loading="lazy" decoding="async">
+</picture>
+        <picture>
+  <source srcset="assets/images/collection-2.webp" type="image/webp">
+  <img src="assets/images/collection-2.jpg" alt="Bright kids trainer" data-reveal="img" loading="lazy" decoding="async">
+</picture>
+        <picture>
+  <source srcset="assets/images/collection-3.webp" type="image/webp">
+  <img src="assets/images/collection-3.jpg?v=2" alt="Colorful kids shoe" data-reveal="img" loading="lazy" decoding="async">
+</picture>
+        <picture>
+  <source srcset="assets/images/collection-4.webp" type="image/webp">
+  <img src="assets/images/collection-4.jpg" alt="Stylish kids footwear" data-reveal="img" loading="lazy" decoding="async">
+</picture>
       </div>
       <div class="collection-content" data-reveal="right">
         <span class="eyebrow" data-i18n="collection.eyebrow">New season</span>
@@ -1310,10 +1363,16 @@
   <section class="category-list" id="best">
     <div class="float-layer" aria-hidden="true">
       <div class="float-item" data-parallax="0.26" style="top:8%; left:-70px;">
-        <img src="assets/images/parallax/float-01.png" alt="" style="--fw:300px; --fo:.75; --rot:90deg">
+        <picture>
+  <source srcset="assets/images/parallax/float-01.webp" type="image/webp">
+  <img src="assets/images/parallax/float-01.png" alt="" style="--fw:300px; --fo:.75; --rot:90deg" loading="lazy" decoding="async">
+</picture>
       </div>
       <div class="float-item" data-parallax="0.38" style="bottom:8%; right:-40px;">
-        <img src="assets/images/parallax/float-02.png" alt="" style="--fw:320px; --fo:.7; --rot:90deg">
+        <picture>
+  <source srcset="assets/images/parallax/float-02.webp" type="image/webp">
+  <img src="assets/images/parallax/float-02.png" alt="" style="--fw:320px; --fo:.7; --rot:90deg" loading="lazy" decoding="async">
+</picture>
       </div>
     </div>
     <div class="category-list-inner" data-reveal-group>
