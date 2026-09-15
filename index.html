@@ -113,6 +113,7 @@
     }
 
     .header-bar {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -125,18 +126,20 @@
     .menu-btn {
       width: 28px;
       height: 18px;
-      display: flex;
+      display: none;
       flex-direction: column;
       justify-content: space-between;
       cursor: pointer;
       background: none;
       border: none;
+      padding: 0;
     }
     .menu-btn span {
       height: 1.5px;
       background-color: var(--green);
       border-radius: 2px;
-      transition: width .3s var(--ease);
+      transition: width .3s var(--ease), transform .3s var(--ease), opacity .3s var(--ease);
+      transform-origin: center;
     }
     .menu-btn:hover span:first-child { width: 18px; }
     .menu-btn:hover span:last-child { width: 22px; }
@@ -937,6 +940,131 @@
     .footer-bottom .footer-legal { display: flex; gap: 28px; }
     .footer-bottom a:hover { color: #F4EFE3; }
 
+    /* ===== Contact section ===== */
+    .contact-section {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--cream);
+      padding: var(--s-24) 24px;
+      scroll-margin-top: 88px;
+      text-align: center;
+    }
+    /* Glass mirror reflection sweep — only shown when is-flashing */
+    .contact-sweep {
+      position: absolute;
+      top: -25%;
+      left: 0;
+      width: 52%;
+      height: 150%;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 1;
+      transform: translateX(-180%) skewX(-16deg);
+      background: linear-gradient(100deg,
+                  rgba(255,255,255,0) 0%,
+                  rgba(255,255,255,0.18) 36%,
+                  rgba(255,255,255,0.85) 50%,
+                  rgba(255,255,255,0.18) 64%,
+                  rgba(255,255,255,0) 100%);
+    }
+    .contact-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .contact-section .eyebrow {
+      display: inline-block;
+      font-family: var(--sans);
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 18px;
+    }
+    .contact-section .eyebrow::before { display: none; content: none; }
+    .contact-title {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(28px, 4.4vw, 44px);
+      line-height: 1.15;
+      color: var(--green-deep);
+      margin-bottom: 14px;
+    }
+    .contact-sub {
+      font-size: 15px;
+      color: var(--ink-soft);
+      max-width: 640px;
+      margin: 0 auto 40px;
+    }
+    @media (min-width: 560px) {
+      .contact-sub { white-space: nowrap; }
+    }
+    .contact-card {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 9px 18px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #fffdf8, #f3ecdc);
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--sh-sm);
+      will-change: transform, box-shadow;
+    }
+    .contact-phone-label {
+      position: relative;
+      z-index: 2;
+      font-family: var(--sans);
+      font-size: 8px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+    .contact-phone {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--green);
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: clamp(18px, 3.4vw, 30px);
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      transition: color .3s var(--ease);
+    }
+    .contact-phone:hover { color: var(--brass); }
+    .contact-phone-icon { width: 0.92em; height: 0.92em; color: var(--brass); flex: none; }
+
+    /* Flash animation — fires ONLY when the user jumps via Contact */
+    .contact-section.is-flashing .contact-sweep {
+      animation: contactSweep 1.7s var(--ease) forwards;
+    }
+    .contact-section.is-flashing .contact-card {
+      animation: contactSweepGlow 1.7s var(--ease);
+    }
+    @keyframes contactSweep {
+      0%   { transform: translateX(-180%) skewX(-16deg); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 1; }
+      100% { transform: translateX(330%) skewX(-16deg); opacity: 0; }
+    }
+    @keyframes contactSweepGlow {
+      0%   { box-shadow: var(--sh-sm); }
+      45%  { box-shadow: 0 0 0 1px rgba(255,255,255,0.72), 0 18px 46px rgba(33,42,30,0.20); }
+      100% { box-shadow: var(--sh-sm); }
+    }
+    @media (max-width: 600px) {
+      .contact-section { padding: var(--s-20) 18px; }
+      .contact-card { padding: 7px 12px; }
+      .contact-sub { margin-bottom: 32px; }
+    }
+
     /* ===== Scroll reveal & parallax ===== */
     .js [data-reveal] {
       opacity: 0;
@@ -1076,6 +1204,50 @@
       .footer-subscribe { grid-column: 1 / -1; }
       .float-item img { width: 180px !important; opacity: .5 !important; }
       .marquee__item { font-size: 16px; padding: 0 18px; }
+
+      /* Mobile hamburger menu */
+      .menu-btn { display: flex; }
+      .nav-main {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 6px 20px 14px;
+        background: rgba(245, 240, 228, 0.98);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 18px 40px rgba(33, 42, 30, 0.12);
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+        transition: max-height .42s var(--ease), opacity .3s var(--ease),
+                    transform .3s var(--ease), visibility .3s;
+      }
+      .site-header.nav-open .nav-main {
+        max-height: 360px;
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+      .nav-main a {
+        width: 100%;
+        padding: 15px 2px;
+        font-size: 14px;
+        letter-spacing: 1.5px;
+        color: var(--green-deep);
+        border-bottom: 1px solid rgba(33, 42, 30, 0.07);
+      }
+      .nav-main a:last-child { border-bottom: none; }
+      .nav-main a::after { display: none; }
+      .site-header.nav-open .menu-btn span:first-child { transform: translateY(8px) rotate(45deg); width: 24px; }
+      .site-header.nav-open .menu-btn span:nth-child(2) { opacity: 0; }
+      .site-header.nav-open .menu-btn span:last-child { transform: translateY(-8px) rotate(-45deg); width: 24px; }
     }
 
     @media (max-width: 600px) {
@@ -1091,7 +1263,6 @@
       .logo { font-size: 19px; gap: 6px; }
       .logo-icon { width: 19px; height: 19px; }
       .lang-btn { min-width: 54px; padding: 5px 9px; }
-      .nav-main { display: none; }
       .collection-grid { grid-template-columns: 1fr; }
       .collection-grid img:nth-child(1),
       .collection-grid img:nth-child(2),
@@ -1461,6 +1632,25 @@
     <span data-i18n="banner.brown">Every child is different — please measure little feet before choosing a size</span>
   </div>
 
+  <!-- Contact -->
+  <section class="contact-section" id="contact" data-reveal="fade">
+    <div class="contact-inner">
+      <span class="eyebrow" data-i18n="contact.eyebrow">Get in touch</span>
+      <h2 class="contact-title" data-i18n="contact.h2">Questions about the CBC Kids?</h2>
+      <p class="contact-sub" data-i18n="contact.sub">We'd love to help — reach us directly and we'll get back to you soon.</p>
+      <div class="contact-card" data-contact-card>
+        <span class="contact-phone-label" data-i18n="contact.phone.label">Mobile</span>
+        <a class="contact-phone" href="tel:18857732898" data-contact-phone>
+          <svg class="contact-phone-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.3 1l-2.2 2.2z" fill="currentColor"/>
+          </svg>
+          <span class="contact-phone-number">188-577-32898</span>
+        </a>
+        <span class="contact-sweep" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+
   <!-- Editorial footer -->
   <footer class="site-footer" id="about">
     <div class="footer-top">
@@ -1570,7 +1760,11 @@
         'footer.email.ph': 'your@email.com',
         'footer.faq': 'FAQ',
         'footer.privacy': 'Privacy Policy',
-        'footer.terms': 'Terms of Service'
+        'footer.terms': 'Terms of Service',
+        'contact.eyebrow': 'Get in touch',
+        'contact.h2': 'Questions about the CBC Kids?',
+        'contact.sub': 'We\'d love to help — reach us directly and we\'ll get back to you soon.',
+        'contact.phone.label': 'Mobile'
       },
       zh: {
         'announcement': '为小脚丫而生，而非相反',
@@ -1630,7 +1824,11 @@
         'footer.email.ph': 'your@email.com',
         'footer.faq': '常见问题',
         'footer.privacy': '隐私政策',
-        'footer.terms': '服务条款'
+        'footer.terms': '服务条款',
+        'contact.eyebrow': '联系我们',
+        'contact.h2': '关于小脚丫的疑问？',
+        'contact.sub': '我们很乐意帮忙——直接联系我们，会尽快回复你。',
+        'contact.phone.label': '移动电话'
       }
     };
 
@@ -1775,6 +1973,62 @@
           card.addEventListener('mouseleave', () => { card.style.transform = ''; });
         });
       }
+    })();
+
+    // ===== Contact jump + spotlight flash (only on Contact click) =====
+    (function () {
+      const section = document.getElementById('contact');
+      if (!section) return;
+      const contactLinks = document.querySelectorAll('a[href="#contact"]');
+      if (!contactLinks.length) return;
+
+      const reduce = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let readyTimer = null;
+      let cleanupTimer = null;
+
+      const flash = () => {
+        section.classList.remove('is-flashing');
+        void section.offsetWidth;            // force reflow so it can re-trigger
+        section.classList.add('is-flashing');
+        clearTimeout(cleanupTimer);
+        cleanupTimer = setTimeout(() => section.classList.remove('is-flashing'), 2600);
+      };
+
+      contactLinks.forEach(link => {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          section.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+          if (reduce) return;               // honour reduced-motion: no flash
+          clearTimeout(readyTimer);
+          readyTimer = setTimeout(flash, 700); // fire after smooth scroll settles
+        });
+      });
+    })();
+
+    /* Mobile hamburger menu toggle */
+    (function () {
+      const header = document.getElementById('siteHeader');
+      const menuBtn = document.querySelector('.menu-btn');
+      const navMain = document.querySelector('.nav-main');
+      if (!header || !menuBtn || !navMain) return;
+
+      const closeMenu = () => header.classList.remove('nav-open');
+
+      menuBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        header.classList.toggle('nav-open');
+      });
+
+      // Close after tapping a menu link (so jump/navigation still works)
+      navMain.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', closeMenu);
+      });
+
+      // Close when resizing back to desktop
+      window.addEventListener('resize', function () {
+        if (window.innerWidth > 900) closeMenu();
+      });
     })();
   </script>
 
